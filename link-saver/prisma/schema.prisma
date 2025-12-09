@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String
+  color     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Product {
+  id               String   @id @default(uuid())
+  url              String   @unique
+  platform         String   // '1688' | 'alibaba' | 'taobao'
+  image            String
+  title            String
+  priceOriginal    Float
+  currencyOriginal String   // 'CNY' | 'USD'
+  priceBRL         Float
+  storeName        String
+  salesCount       Int      @default(0)
+  notes            String?
+  categoryId       String?
+  category         Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
