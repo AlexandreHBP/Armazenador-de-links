@@ -25,6 +25,17 @@ else
   npm ci
 fi
 
+# Create .env file if it doesn't exist
+if [ ! -f ".env" ]; then
+  log "Criando arquivo .env"
+  echo 'DATABASE_URL="file:./dev.db"' > .env
+fi
+
+# Ensure Prisma client is generated and database is synced
+log "Sincronizando banco de dados Prisma"
+npx prisma generate
+npx prisma db push --accept-data-loss
+
 wait_for_port() {
   local PORT="$1"
   local ELAPSED=0

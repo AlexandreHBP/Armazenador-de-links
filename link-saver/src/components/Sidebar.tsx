@@ -75,17 +75,17 @@ export function Sidebar({
   };
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 h-full overflow-y-auto">
+    <aside className="w-64 bg-[#1a1a1a] border-r border-[#2a2a2a] h-full overflow-y-auto">
       <div className="p-4">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">Categorias</h2>
+        <h2 className="text-lg font-semibold text-gray-200 mb-4">Categorias</h2>
 
         {/* All Products */}
         <button
           onClick={() => onSelectCategory(null)}
           className={`w-full flex items-center gap-2 px-3 py-2 rounded-md text-left transition-colors ${
             selectedCategory === null
-              ? 'bg-blue-50 text-blue-600'
-              : 'hover:bg-gray-100 text-gray-700'
+              ? 'bg-blue-600/20 text-blue-400'
+              : 'hover:bg-[#2a2a2a] text-gray-300'
           }`}
         >
           <Folder size={18} />
@@ -97,27 +97,27 @@ export function Sidebar({
           onClick={() => onSelectCategory('uncategorized')}
           className={`w-full flex items-center gap-2 px-3 py-2 rounded-md text-left transition-colors ${
             selectedCategory === 'uncategorized'
-              ? 'bg-blue-50 text-blue-600'
-              : 'hover:bg-gray-100 text-gray-700'
+              ? 'bg-blue-600/20 text-blue-400'
+              : 'hover:bg-[#2a2a2a] text-gray-300'
           }`}
         >
           <FolderOpen size={18} />
           <span>Sem Categoria</span>
         </button>
 
-        <hr className="my-3" />
+        <hr className="my-3 border-[#2a2a2a]" />
 
         {/* Categories List */}
         <div className="space-y-1">
           {categories.map((cat) => (
             <div key={cat.id}>
               {editingId === cat.id ? (
-                <div className="p-2 bg-gray-50 rounded-md space-y-2">
+                <div className="p-2 bg-[#2a2a2a] rounded-md space-y-2">
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full p-2 border border-gray-300 rounded text-sm"
+                    className="w-full p-2 bg-[#1a1a1a] border border-[#3a3a3a] rounded text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
                     autoFocus
                   />
                   <div className="flex gap-1 flex-wrap">
@@ -126,7 +126,7 @@ export function Sidebar({
                         key={c}
                         onClick={() => setColor(c)}
                         className={`w-6 h-6 rounded-full border-2 ${
-                          color === c ? 'border-gray-800' : 'border-transparent'
+                          color === c ? 'border-white' : 'border-transparent'
                         }`}
                         style={{ backgroundColor: c }}
                       />
@@ -135,13 +135,13 @@ export function Sidebar({
                   <div className="flex justify-end gap-2">
                     <button
                       onClick={() => setEditingId(null)}
-                      className="p-1 hover:bg-gray-200 rounded"
+                      className="p-1 hover:bg-[#3a3a3a] rounded text-gray-400"
                     >
                       <X size={16} />
                     </button>
                     <button
                       onClick={() => handleUpdate(cat.id)}
-                      className="p-1 hover:bg-gray-200 rounded text-green-600"
+                      className="p-1 hover:bg-[#3a3a3a] rounded text-green-500"
                     >
                       <Check size={16} />
                     </button>
@@ -151,8 +151,8 @@ export function Sidebar({
                 <div
                   className={`group flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ${
                     selectedCategory === cat.id
-                      ? 'bg-blue-50 text-blue-600'
-                      : 'hover:bg-gray-100 text-gray-700'
+                      ? 'bg-blue-600/20 text-blue-400'
+                      : 'hover:bg-[#2a2a2a] text-gray-300'
                   }`}
                   onClick={() => onSelectCategory(cat.id)}
                 >
@@ -169,7 +169,7 @@ export function Sidebar({
                         e.stopPropagation();
                         startEditing(cat);
                       }}
-                      className="p-1 hover:bg-gray-200 rounded"
+                      className="p-1 hover:bg-[#3a3a3a] rounded text-gray-400"
                     >
                       <Edit2 size={14} />
                     </button>
@@ -178,7 +178,7 @@ export function Sidebar({
                         e.stopPropagation();
                         handleDelete(cat.id);
                       }}
-                      className="p-1 hover:bg-gray-200 rounded text-red-600"
+                      className="p-1 hover:bg-[#3a3a3a] rounded text-red-500"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -191,13 +191,13 @@ export function Sidebar({
 
         {/* Add Category Form */}
         {isAdding ? (
-          <div className="mt-3 p-2 bg-gray-50 rounded-md space-y-2">
+          <div className="mt-3 p-2 bg-[#2a2a2a] rounded-md space-y-2">
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nome da categoria"
-              className="w-full p-2 border border-gray-300 rounded text-sm"
+              className="w-full p-2 bg-[#1a1a1a] border border-[#3a3a3a] rounded text-sm text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
               autoFocus
             />
             <div className="flex gap-1 flex-wrap">
@@ -206,7 +206,7 @@ export function Sidebar({
                   key={c}
                   onClick={() => setColor(c)}
                   className={`w-6 h-6 rounded-full border-2 ${
-                    color === c ? 'border-gray-800' : 'border-transparent'
+                    color === c ? 'border-white' : 'border-transparent'
                   }`}
                   style={{ backgroundColor: c }}
                 />
@@ -218,13 +218,13 @@ export function Sidebar({
                   setIsAdding(false);
                   setName('');
                 }}
-                className="p-1 hover:bg-gray-200 rounded"
+                className="p-1 hover:bg-[#3a3a3a] rounded text-gray-400"
               >
                 <X size={16} />
               </button>
               <button
                 onClick={handleCreate}
-                className="p-1 hover:bg-gray-200 rounded text-green-600"
+                className="p-1 hover:bg-[#3a3a3a] rounded text-green-500"
               >
                 <Check size={16} />
               </button>
@@ -233,7 +233,7 @@ export function Sidebar({
         ) : (
           <button
             onClick={() => setIsAdding(true)}
-            className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 border border-dashed border-gray-300 rounded-md text-gray-500 hover:border-gray-400 hover:text-gray-600 transition-colors"
+            className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 border border-dashed border-[#3a3a3a] rounded-md text-gray-500 hover:border-gray-500 hover:text-gray-400 transition-colors"
           >
             <Plus size={16} />
             Nova Categoria

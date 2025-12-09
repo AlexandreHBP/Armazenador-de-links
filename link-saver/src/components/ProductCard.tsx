@@ -29,11 +29,11 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
 
   return (
     <div
-      className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow border border-gray-200"
+      className="bg-[#1a1a1a] rounded-lg overflow-hidden cursor-pointer hover:bg-[#222] transition-colors border border-[#2a2a2a]"
       onClick={() => onClick(product)}
     >
       {/* Image */}
-      <div className="relative aspect-square bg-gray-100">
+      <div className="relative aspect-square bg-[#2a2a2a]">
         {product.image ? (
           <img
             src={product.image}
@@ -42,7 +42,7 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
+          <div className="w-full h-full flex items-center justify-center text-gray-500">
             Sem imagem
           </div>
         )}
@@ -57,7 +57,7 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
         {/* Category badge */}
         {product.category && (
           <span
-            className="absolute top-2 right-2 px-2 py-1 text-xs font-medium bg-gray-800 text-white rounded flex items-center gap-1"
+            className="absolute top-2 right-2 px-2 py-1 text-xs font-medium text-white rounded flex items-center gap-1"
             style={{ backgroundColor: product.category.color || '#374151' }}
           >
             <Tag size={10} />
@@ -68,13 +68,13 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
 
       {/* Content */}
       <div className="p-3">
-        <h3 className="text-sm font-medium text-gray-900 line-clamp-2 mb-2">
+        <h3 className="text-sm font-medium text-gray-200 line-clamp-2 mb-2">
           {product.title}
         </h3>
 
         {/* Prices */}
         <div className="flex items-baseline gap-2 mb-2">
-          <span className="text-lg font-bold text-green-600">
+          <span className="text-lg font-bold text-green-500">
             R${product.priceBRL.toFixed(2)}
           </span>
           <span className="text-sm text-gray-500">
@@ -98,7 +98,7 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
 
         {/* Notes indicator */}
         {product.notes && (
-          <div className="mt-2 text-xs text-blue-600 truncate">
+          <div className="mt-2 text-xs text-blue-400 truncate">
             {product.notes}
           </div>
         )}

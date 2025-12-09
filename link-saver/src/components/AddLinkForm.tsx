@@ -110,18 +110,18 @@ export function AddLinkForm({
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 mb-6">
+    <div className="bg-[#1a1a1a] rounded-lg border border-[#2a2a2a] p-4 mb-4 lg:mb-6">
       {/* URL Input */}
-      <div className="flex gap-2 mb-4">
+      <div className="flex flex-col sm:flex-row gap-2 mb-4">
         <div className="flex-1 relative">
-          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
           <input
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleScrape()}
             placeholder="Cole o link do produto (1688, Alibaba ou Taobao)"
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full pl-10 pr-4 py-3 bg-[#0f0f0f] border border-[#3a3a3a] rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
             disabled={isLoading || !!preview}
           />
         </div>
@@ -129,21 +129,21 @@ export function AddLinkForm({
           <button
             onClick={handleScrape}
             disabled={isLoading || !url.trim()}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <Loader2 className="animate-spin" size={20} />
             ) : (
               <Plus size={20} />
             )}
-            Adicionar
+            <span className="sm:inline">Adicionar</span>
           </button>
         )}
       </div>
 
       {/* Error */}
       {error && (
-        <div className="flex items-center gap-2 p-3 mb-4 bg-red-50 text-red-600 rounded-lg">
+        <div className="flex items-center gap-2 p-3 mb-4 bg-red-900/30 text-red-400 rounded-lg border border-red-800">
           <AlertCircle size={20} />
           {error}
         </div>
@@ -151,12 +151,12 @@ export function AddLinkForm({
 
       {/* Preview */}
       {preview && (
-        <div className="border border-gray-200 rounded-lg p-4">
-          <h4 className="font-medium text-gray-700 mb-3">Preview do Produto</h4>
+        <div className="border border-[#2a2a2a] rounded-lg p-4 bg-[#0f0f0f]">
+          <h4 className="font-medium text-gray-300 mb-3">Preview do Produto</h4>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4">
             {/* Image */}
-            <div className="w-32 h-32 flex-shrink-0 bg-gray-100 rounded-lg overflow-hidden">
+            <div className="w-full sm:w-32 h-32 flex-shrink-0 bg-[#2a2a2a] rounded-lg overflow-hidden">
               {preview.image ? (
                 <img
                   src={preview.image}
@@ -164,7 +164,7 @@ export function AddLinkForm({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
+                <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm">
                   Sem imagem
                 </div>
               )}
@@ -172,26 +172,26 @@ export function AddLinkForm({
 
             {/* Info */}
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-gray-900 line-clamp-2 mb-2">
+              <p className="font-medium text-gray-200 line-clamp-2 mb-2">
                 {preview.title}
               </p>
               <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-lg font-bold text-green-600">
+                <span className="text-lg font-bold text-green-500">
                   R${preview.priceBRL.toFixed(2)}
                 </span>
                 <span className="text-sm text-gray-500">
                   {formatPrice(preview.priceOriginal, preview.currencyOriginal)}
                 </span>
               </div>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-400">
                 {preview.storeName} • {preview.salesCount} vendas
               </p>
             </div>
           </div>
 
           {/* Category Selection */}
-          <div className="mt-4 pt-4 border-t border-gray-200">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="mt-4 pt-4 border-t border-[#2a2a2a]">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Categoria (opcional)
             </label>
 
@@ -200,7 +200,7 @@ export function AddLinkForm({
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 p-2 bg-[#1a1a1a] border border-[#3a3a3a] rounded-md text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
                 >
                   <option value="">Sem categoria</option>
                   {categories.map((cat) => (
@@ -211,7 +211,7 @@ export function AddLinkForm({
                 </select>
                 <button
                   onClick={() => setShowNewCategory(true)}
-                  className="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                  className="px-3 py-2 border border-[#3a3a3a] rounded-md hover:bg-[#2a2a2a] text-gray-400 transition-colors"
                 >
                   <Plus size={18} />
                 </button>
@@ -223,14 +223,14 @@ export function AddLinkForm({
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
                   placeholder="Nome da nova categoria"
-                  className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 p-2 bg-[#1a1a1a] border border-[#3a3a3a] rounded-md text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
                 />
                 <button
                   onClick={() => {
                     setShowNewCategory(false);
                     setNewCategory('');
                   }}
-                  className="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                  className="px-3 py-2 border border-[#3a3a3a] rounded-md hover:bg-[#2a2a2a] text-gray-400 transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -239,18 +239,18 @@ export function AddLinkForm({
           </div>
 
           {/* Actions */}
-          <div className="mt-4 flex justify-end gap-2">
+          <div className="mt-4 flex flex-col sm:flex-row justify-end gap-2">
             <button
               onClick={handleCancel}
               disabled={isLoading}
-              className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 border border-[#3a3a3a] rounded-md hover:bg-[#2a2a2a] text-gray-300 transition-colors"
             >
               Cancelar
             </button>
             <button
               onClick={handleSave}
               disabled={isLoading}
-              className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+              className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="animate-spin" size={18} />
